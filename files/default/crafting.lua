@@ -3,89 +3,74 @@
 minetest.register_craft({
 	output = "default:wood 4",
 	recipe = {
-		{"default:tree"}
+		{"default:tree"},
 	}
 })
 
 minetest.register_craft({
 	output = "default:junglewood 4",
 	recipe = {
-		{"default:jungletree"}
+		{"default:jungletree"},
 	}
 })
 
 minetest.register_craft({
 	output = "default:pine_wood 4",
 	recipe = {
-		{"default:pine_tree"}
+		{"default:pine_tree"},
 	}
 })
 
 minetest.register_craft({
 	output = "default:acacia_wood 4",
 	recipe = {
-		{"default:acacia_tree"}
+		{"default:acacia_tree"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:birch_wood 4",
+	output = "default:aspen_wood 4",
 	recipe = {
-		{"default:birch_tree"}
+		{"default:aspen_tree"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:mossycobble",
+	output = "default:wood",
 	recipe = {
-		{"default:cobble", "default:vine"}
+		{"default:bush_stem"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:stonebrickmossy",
+	output = "default:acacia_wood",
 	recipe = {
-		{"default:stonebrick", "default:vine"}
+		{"default:acacia_bush_stem"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:stonebrickcarved",
+	output = "default:pine_wood",
 	recipe = {
-		{"default:stonebrick", "default:stonebrick"}
+		{"default:pine_bush_stem"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:stick 4",
+	output = "default:sign_wall_steel 3",
 	recipe = {
-		{"group:wood"},
-		{"group:wood"}
+		{"default:steel_ingot", "default:steel_ingot", "default:steel_ingot"},
+		{"default:steel_ingot", "default:steel_ingot", "default:steel_ingot"},
+		{"", "group:stick", ""},
 	}
 })
 
 minetest.register_craft({
-	output = "default:diamondblock",
+	output = "default:sign_wall_wood 3",
 	recipe = {
-		{"default:diamond", "default:diamond", "default:diamond"},
-		{"default:diamond", "default:diamond", "default:diamond"},
-		{"default:diamond", "default:diamond", "default:diamond"}
-	}
-})
-
-minetest.register_craft({
-	output = "default:diamond 9",
-	recipe = {
-		{"default:diamondblock"}
-	}
-})
-
-minetest.register_craft({
-	output = "default:pole",
-	recipe = {
-		{"", "", "default:stick"},
-		{"", "default:stick", "farming:string"},
-		{"default:stick", "", "farming:string"}
+		{"group:wood", "group:wood", "group:wood"},
+		{"group:wood", "group:wood", "group:wood"},
+		{"", "group:stick", ""},
 	}
 })
 
@@ -94,14 +79,7 @@ minetest.register_craft({
 	recipe = {
 		{"default:coal_lump", "default:coal_lump", "default:coal_lump"},
 		{"default:coal_lump", "default:coal_lump", "default:coal_lump"},
-		{"default:coal_lump", "default:coal_lump", "default:coal_lump"}
-	}
-})
-
-minetest.register_craft({
-	output = "default:coal_lump 9",
-	recipe = {
-		{"default:coalblock"}
+		{"default:coal_lump", "default:coal_lump", "default:coal_lump"},
 	}
 })
 
@@ -110,14 +88,41 @@ minetest.register_craft({
 	recipe = {
 		{"default:steel_ingot", "default:steel_ingot", "default:steel_ingot"},
 		{"default:steel_ingot", "default:steel_ingot", "default:steel_ingot"},
-		{"default:steel_ingot", "default:steel_ingot", "default:steel_ingot"}
+		{"default:steel_ingot", "default:steel_ingot", "default:steel_ingot"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:steel_ingot 9",
+	output = "default:copperblock",
 	recipe = {
-		{"default:steelblock"}
+		{"default:copper_ingot", "default:copper_ingot", "default:copper_ingot"},
+		{"default:copper_ingot", "default:copper_ingot", "default:copper_ingot"},
+		{"default:copper_ingot", "default:copper_ingot", "default:copper_ingot"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:tinblock",
+	recipe = {
+		{"default:tin_ingot", "default:tin_ingot", "default:tin_ingot"},
+		{"default:tin_ingot", "default:tin_ingot", "default:tin_ingot"},
+		{"default:tin_ingot", "default:tin_ingot", "default:tin_ingot"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:bronzeblock",
+	recipe = {
+		{"default:bronze_ingot", "default:bronze_ingot", "default:bronze_ingot"},
+		{"default:bronze_ingot", "default:bronze_ingot", "default:bronze_ingot"},
+		{"default:bronze_ingot", "default:bronze_ingot", "default:bronze_ingot"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:bronze_ingot 9",
+	recipe = {
+		{"default:bronzeblock"},
 	}
 })
 
@@ -126,14 +131,16 @@ minetest.register_craft({
 	recipe = {
 		{"default:gold_ingot", "default:gold_ingot", "default:gold_ingot"},
 		{"default:gold_ingot", "default:gold_ingot", "default:gold_ingot"},
-		{"default:gold_ingot", "default:gold_ingot", "default:gold_ingot"}
+		{"default:gold_ingot", "default:gold_ingot", "default:gold_ingot"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:gold_ingot 9",
+	output = "default:diamondblock",
 	recipe = {
-		{"default:goldblock"}
+		{"default:diamond", "default:diamond", "default:diamond"},
+		{"default:diamond", "default:diamond", "default:diamond"},
+		{"default:diamond", "default:diamond", "default:diamond"},
 	}
 })
 
@@ -141,55 +148,103 @@ minetest.register_craft({
 	output = "default:sandstone",
 	recipe = {
 		{"default:sand", "default:sand"},
-		{"default:sand", "default:sand"}
+		{"default:sand", "default:sand"},
 	}
 })
 
 minetest.register_craft({
-	type = "cooking",
-	output = "default:sandstonesmooth",
-	recipe = "default:sandstone"
-})
-
-minetest.register_craft({
-	output = "default:redsandstone",
+	output = "default:sand 4",
 	recipe = {
-		{"default:redsand", "default:redsand"},
-		{"default:redsand", "default:redsand"}
+		{"default:sandstone"},
 	}
 })
 
 minetest.register_craft({
-	type = "cooking",
-	output = "default:redsandstonesmooth",
-	recipe = "default:redsandstone"
+	output = "default:sandstonebrick 4",
+	recipe = {
+		{"default:sandstone", "default:sandstone"},
+		{"default:sandstone", "default:sandstone"},
+	}
 })
 
 minetest.register_craft({
-	output = "default:cement 8",
+	output = "default:sandstone_block 9",
 	recipe = {
-		{"default:gravel", "default:gravel", "default:sand"},
-		{"default:gravel", "bucket:bucket_water", "default:sand"},
-		{"default:gravel", "default:sand", "default:sand"}
-	},
-	replacements = {{"bucket:bucket_water", "bucket:bucket_empty"}}
+		{"default:sandstone", "default:sandstone", "default:sandstone"},
+		{"default:sandstone", "default:sandstone", "default:sandstone"},
+		{"default:sandstone", "default:sandstone", "default:sandstone"},
+	}
 })
 
 minetest.register_craft({
-	output = "default:cement 8",
+	output = "default:desert_sandstone",
 	recipe = {
-		{"default:gravel", "default:gravel", "default:sand"},
-		{"default:gravel", "bucket:bucket_river_water", "default:sand"},
-		{"default:gravel", "default:sand", "default:sand"}
-	},
-	replacements = {{"bucket:bucket_river_water", "bucket:bucket_empty"}}
+		{"default:desert_sand", "default:desert_sand"},
+		{"default:desert_sand", "default:desert_sand"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:desert_sand 4",
+	recipe = {
+		{"default:desert_sandstone"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:desert_sandstone_brick 4",
+	recipe = {
+		{"default:desert_sandstone", "default:desert_sandstone"},
+		{"default:desert_sandstone", "default:desert_sandstone"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:desert_sandstone_block 9",
+	recipe = {
+		{"default:desert_sandstone", "default:desert_sandstone", "default:desert_sandstone"},
+		{"default:desert_sandstone", "default:desert_sandstone", "default:desert_sandstone"},
+		{"default:desert_sandstone", "default:desert_sandstone", "default:desert_sandstone"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:silver_sandstone",
+	recipe = {
+		{"default:silver_sand", "default:silver_sand"},
+		{"default:silver_sand", "default:silver_sand"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:silver_sand 4",
+	recipe = {
+		{"default:silver_sandstone"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:silver_sandstone_brick 4",
+	recipe = {
+		{"default:silver_sandstone", "default:silver_sandstone"},
+		{"default:silver_sandstone", "default:silver_sandstone"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:silver_sandstone_block 9",
+	recipe = {
+		{"default:silver_sandstone", "default:silver_sandstone", "default:silver_sandstone"},
+		{"default:silver_sandstone", "default:silver_sandstone", "default:silver_sandstone"},
+		{"default:silver_sandstone", "default:silver_sandstone", "default:silver_sandstone"},
+	}
 })
 
 minetest.register_craft({
 	output = "default:clay",
 	recipe = {
 		{"default:clay_lump", "default:clay_lump"},
-		{"default:clay_lump", "default:clay_lump"}
+		{"default:clay_lump", "default:clay_lump"},
 	}
 })
 
@@ -197,21 +252,7 @@ minetest.register_craft({
 	output = "default:brick",
 	recipe = {
 		{"default:clay_brick", "default:clay_brick"},
-		{"default:clay_brick", "default:clay_brick"}
-	}
-})
-
-minetest.register_craft({
-	output = "default:clay_brick 4",
-	recipe = {
-		{"default:brick"}
-	}
-})
-
-minetest.register_craft({
-	output = "default:paper",
-	recipe = {
-		{"default:sugarcane", "default:sugarcane", "default:sugarcane"}
+		{"default:clay_brick", "default:clay_brick"},
 	}
 })
 
@@ -220,128 +261,147 @@ minetest.register_craft({
 	recipe = {
 		{"group:wood", "group:wood", "group:wood"},
 		{"default:book", "default:book", "default:book"},
-		{"group:wood", "group:wood", "group:wood"}
+		{"group:wood", "group:wood", "group:wood"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:grill_bar 4",
+	output = "default:ladder_wood 5",
+	recipe = {
+		{"group:stick", "", "group:stick"},
+		{"group:stick", "group:stick", "group:stick"},
+		{"group:stick", "", "group:stick"},
+	}
+})
+
+minetest.register_craft({
+	output = "default:ladder_steel 15",
 	recipe = {
 		{"default:steel_ingot", "", "default:steel_ingot"},
-		{"", "default:steel_ingot", ""},
-		{"default:steel_ingot", "", "default:steel_ingot"}
+		{"default:steel_ingot", "default:steel_ingot", "default:steel_ingot"},
+		{"default:steel_ingot", "", "default:steel_ingot"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:stonebrick",
+	output = "default:mese",
 	recipe = {
-		{"default:stone", "default:stone"}
+		{"default:mese_crystal", "default:mese_crystal", "default:mese_crystal"},
+		{"default:mese_crystal", "default:mese_crystal", "default:mese_crystal"},
+		{"default:mese_crystal", "default:mese_crystal", "default:mese_crystal"},
 	}
 })
 
 minetest.register_craft({
-	type = "shapeless",
-	output = "default:gunpowder",
+	output = "default:meselamp",
 	recipe = {
-		"default:sand",
-		"default:gravel"
+		{"default:glass"},
+		{"default:mese_crystal"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:emeraldblock",
+	output = "default:obsidian",
 	recipe = {
-		{"default:emerald", "default:emerald", "default:emerald"},
-		{"default:emerald", "default:emerald", "default:emerald"},
-		{"default:emerald", "default:emerald", "default:emerald"}
+		{"default:obsidian_shard", "default:obsidian_shard", "default:obsidian_shard"},
+		{"default:obsidian_shard", "default:obsidian_shard", "default:obsidian_shard"},
+		{"default:obsidian_shard", "default:obsidian_shard", "default:obsidian_shard"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:emerald 9",
+	output = "default:obsidianbrick 4",
 	recipe = {
-		{"default:emeraldblock"}
+		{"default:obsidian", "default:obsidian"},
+		{"default:obsidian", "default:obsidian"}
 	}
 })
 
 minetest.register_craft({
-	output = "default:rubyblock",
+	output = "default:obsidian_block 9",
 	recipe = {
-		{"default:ruby", "default:ruby", "default:ruby"},
-		{"default:ruby", "default:ruby", "default:ruby"},
-		{"default:ruby", "default:ruby", "default:ruby"}
+		{"default:obsidian", "default:obsidian", "default:obsidian"},
+		{"default:obsidian", "default:obsidian", "default:obsidian"},
+		{"default:obsidian", "default:obsidian", "default:obsidian"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:ruby 9",
+	output = "default:stonebrick 4",
 	recipe = {
-		{"default:rubyblock"}
+		{"default:stone", "default:stone"},
+		{"default:stone", "default:stone"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:glowstone",
+	output = "default:stone_block 9",
 	recipe = {
-		{"default:glowstone_dust", "default:glowstone_dust"},
-		{"default:glowstone_dust", "default:glowstone_dust"}
+		{"default:stone", "default:stone", "default:stone"},
+		{"default:stone", "default:stone", "default:stone"},
+		{"default:stone", "default:stone", "default:stone"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:glowstone_dust 4",
+	output = "default:desert_stonebrick 4",
 	recipe = {
-		{"default:glowstone"}
+		{"default:desert_stone", "default:desert_stone"},
+		{"default:desert_stone", "default:desert_stone"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:apple_gold",
+	output = "default:desert_stone_block 9",
 	recipe = {
-		{"default:gold_ingot", "default:gold_ingot", "default:gold_ingot"},
-		{"default:gold_ingot", "default:apple", "default:gold_ingot"},
-		{"default:gold_ingot", "default:gold_ingot", "default:gold_ingot"}
-	}
-})
-
-minetest.register_craft({
-	output = "default:sugar",
-	recipe = {
-		{"default:sugarcane"}
+		{"default:desert_stone", "default:desert_stone", "default:desert_stone"},
+		{"default:desert_stone", "default:desert_stone", "default:desert_stone"},
+		{"default:desert_stone", "default:desert_stone", "default:desert_stone"},
 	}
 })
 
 minetest.register_craft({
 	output = "default:snowblock",
 	recipe = {
-		{"default:snowball", "default:snowball", "default:snowball"},
-		{"default:snowball", "default:snowball", "default:snowball"},
-		{"default:snowball", "default:snowball", "default:snowball"}
+		{"default:snow", "default:snow", "default:snow"},
+		{"default:snow", "default:snow", "default:snow"},
+		{"default:snow", "default:snow", "default:snow"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:snowball 9",
+	output = "default:snow 9",
 	recipe = {
-		{"default:snowblock"}
+		{"default:snowblock"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:quartz_block",
+	output = "default:emergent_jungle_sapling",
 	recipe = {
-		{"default:quartz_crystal", "default:quartz_crystal"},
-		{"default:quartz_crystal", "default:quartz_crystal"}
+		{"default:junglesapling", "default:junglesapling", "default:junglesapling"},
+		{"default:junglesapling", "default:junglesapling", "default:junglesapling"},
+		{"default:junglesapling", "default:junglesapling", "default:junglesapling"},
 	}
 })
 
 minetest.register_craft({
-	output = "default:quartz_pillar 2",
+	output = "default:large_cactus_seedling",
 	recipe = {
-		{"default:quartz_block"},
-		{"default:quartz_block"}
+		{"", "default:cactus", ""},
+		{"default:cactus", "default:cactus", "default:cactus"},
+		{"", "default:cactus", ""},
 	}
+})
+
+
+--
+-- Crafting (tool repair)
+--
+
+minetest.register_craft({
+	type = "toolrepair",
+	additional_wear = -0.02,
 })
 
 
@@ -352,86 +412,31 @@ minetest.register_craft({
 minetest.register_craft({
 	type = "cooking",
 	output = "default:glass",
-	recipe = "group:sand"
+	recipe = "group:sand",
+})
+
+minetest.register_craft({
+	type = "cooking",
+	output = "default:obsidian_glass",
+	recipe = "default:obsidian_shard",
 })
 
 minetest.register_craft({
 	type = "cooking",
 	output = "default:stone",
-	recipe = "default:cobble"
+	recipe = "default:cobble",
 })
 
 minetest.register_craft({
 	type = "cooking",
-	output = "default:steel_ingot",
-	recipe = "default:stone_with_iron"
+	output = "default:stone",
+	recipe = "default:mossycobble",
 })
 
 minetest.register_craft({
 	type = "cooking",
-	output = "default:gold_ingot",
-	recipe = "default:stone_with_gold"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:clay_brick",
-	recipe = "default:clay_lump"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:hardened_clay",
-	recipe = "default:clay"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:fish",
-	recipe = "default:fish_raw",
---  cooktime = 2
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:charcoal_lump",
-	recipe = "group:tree"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:steak",
-	recipe = "default:beef_raw"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:chicken_cooked",
-	recipe = "default:chicken_raw"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:coal_lump",
-	recipe = "default:stone_with_coal"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:diamond",
-	recipe = "default:stone_with_diamond"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:stonebrickcracked",
-	recipe = "default:stonebrick"
-})
-
-minetest.register_craft({
-	type = "cooking",
-	output = "default:quartz_crystal",
-	recipe = "default:quartz_ore"
+	output = "default:desert_stone",
+	recipe = "default:desert_cobble",
 })
 
 
@@ -439,104 +444,294 @@ minetest.register_craft({
 -- Fuels
 --
 
+-- Support use of group:tree, includes default:tree which has the same burn time
 minetest.register_craft({
 	type = "fuel",
 	recipe = "group:tree",
-	burntime = 15
+	burntime = 30,
+})
+
+-- Burn time for all woods are in order of wood density,
+-- which is also the order of wood colour darkness:
+-- aspen, pine, apple, acacia, jungle
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:aspen_tree",
+	burntime = 22,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "group:fence_wood",
-	burntime = 15
+	recipe = "default:pine_tree",
+	burntime = 26,
 })
 
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:acacia_tree",
+	burntime = 34,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:jungletree",
+	burntime = 38,
+})
+
+
+-- Support use of group:wood, includes default:wood which has the same burn time
 minetest.register_craft({
 	type = "fuel",
 	recipe = "group:wood",
-	burntime = 15
+	burntime = 7,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "group:leaves",
-	burntime = 5
+	recipe = "default:aspen_wood",
+	burntime = 5,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "default:vine",
-	burntime = 3
+	recipe = "default:pine_wood",
+	burntime = 6,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "bucket:bucket_lava",
-	burntime = 1000
+	recipe = "default:acacia_wood",
+	burntime = 8,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "default:bookshelf",
-	burntime = 30
+	recipe = "default:junglewood",
+	burntime = 9,
 })
 
+
+-- Support use of group:sapling, includes default:sapling which has the same burn time
 minetest.register_craft({
 	type = "fuel",
 	recipe = "group:sapling",
-	burntime = 5
+	burntime = 5,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "default:coal_block",
-	burntime = 800
+	recipe = "default:bush_sapling",
+	burntime = 3,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "default:coal_lump",
-	burntime = 80
+	recipe = "default:acacia_bush_sapling",
+	burntime = 4,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "default:charcoal_lump",
-	burntime = 80
+	recipe = "default:pine_bush_sapling",
+	burntime = 2,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:aspen_sapling",
+	burntime = 4,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:pine_sapling",
+	burntime = 5,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:acacia_sapling",
+	burntime = 6,
 })
 
 minetest.register_craft({
 	type = "fuel",
 	recipe = "default:junglesapling",
-	burntime = 5
+	burntime = 6,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "default:book",
-	burntime = 5
+	recipe = "default:emergent_jungle_sapling",
+	burntime = 7,
 })
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "default:book_written",
-	burntime = 5
+	recipe = "default:fence_aspen_wood",
+	burntime = 5,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_pine_wood",
+	burntime = 6,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_wood",
+	burntime = 7,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_acacia_wood",
+	burntime = 8,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_junglewood",
+	burntime = 9,
+})
+
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_rail_aspen_wood",
+	burntime = 3,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_rail_pine_wood",
+	burntime = 4,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_rail_wood",
+	burntime = 5,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_rail_acacia_wood",
+	burntime = 6,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fence_rail_junglewood",
+	burntime = 7,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:bush_stem",
+	burntime = 7,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:acacia_bush_stem",
+	burntime = 8,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:pine_bush_stem",
+	burntime = 6,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:junglegrass",
+	burntime = 3,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "group:leaves",
+	burntime = 4,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:cactus",
+	burntime = 15,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:large_cactus_seedling",
+	burntime = 5,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:papyrus",
+	burntime = 3,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:bookshelf",
+	burntime = 30,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:ladder_wood",
+	burntime = 7,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:lava_source",
+	burntime = 60,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:sign_wall_wood",
+	burntime = 10,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:coalblock",
+	burntime = 370,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:grass_1",
+	burntime = 2,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:dry_grass_1",
+	burntime = 2,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:fern_1",
+	burntime = 2,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:marram_grass_1",
+	burntime = 2,
 })
 
 minetest.register_craft({
 	type = "fuel",
 	recipe = "default:dry_shrub",
-	burntime = 5
-})
-
-minetest.register_craft({
-	type = "fuel",
-	recipe = "default:stick",
-	burntime = 3
-})
-
-minetest.register_craft({
-	type = "fuel",
-	recipe = "group:wood_ladder",
-	burntime = 8
+	burntime = 2,
 })

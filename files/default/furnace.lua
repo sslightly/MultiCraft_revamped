@@ -1,41 +1,48 @@
+-- default/furnace.lua
+
+-- support for MT game translation.
+local S = default.get_translator
+
 --
 -- Formspecs
 --
 
 function default.get_furnace_active_formspec(fuel_percent, item_percent)
-	return default.gui ..
-		"item_image[0,-0.1;1,1;default:furnace_active]" ..
-		"label[0.9,0.1;" .. Sl("Furnace") .. "]" ..
-		"item_image[3,0.5;1,1;default:cell]" ..
-		"list[context;src;3,0.5;1,1;]" ..
-		"item_image[3,2.5;1,1;default:cell]" ..
-		"list[context;fuel;3,2.5;1,1;]" ..
-		"image[3,1.5;1,1;default_furnace_fire_bg.png^[lowpart:" ..
-		fuel_percent .. ":default_furnace_fire_fg.png]" ..
-		"image[4,1.5;1,1;default_arrow_bg.png^[lowpart:" ..
-		item_percent ..":default_arrow_fg.png^[transformR270]" ..
-		"item_image[4.925,1.425;1.2,1.2;default:cell]" ..
-		"list[context;dst;5,1.5;1,1;]" ..
-		"list[context;split;8,3.14;1,1;]" ..
-		"listring[context;dst]" ..
-		"listring[current_player;main]"
+	return "size[8,8.5]"..
+		"list[context;src;2.75,0.5;1,1;]"..
+		"list[context;fuel;2.75,2.5;1,1;]"..
+		"image[2.75,1.5;1,1;default_furnace_fire_bg.png^[lowpart:"..
+		(fuel_percent)..":default_furnace_fire_fg.png]"..
+		"image[3.75,1.5;1,1;gui_furnace_arrow_bg.png^[lowpart:"..
+		(item_percent)..":gui_furnace_arrow_fg.png^[transformR270]"..
+		"list[context;dst;4.75,0.96;2,2;]"..
+		"list[current_player;main;0,4.25;8,1;]"..
+		"list[current_player;main;0,5.5;8,3;8]"..
+		"listring[context;dst]"..
+		"listring[current_player;main]"..
+		"listring[context;src]"..
+		"listring[current_player;main]"..
+		"listring[context;fuel]"..
+		"listring[current_player;main]"..
+		default.get_hotbar_bg(0, 4.25)
 end
 
 function default.get_furnace_inactive_formspec()
-	return default.gui ..
-		"item_image[0,-0.1;1,1;default:furnace]" ..
-		"label[0.9,0.1;" .. Sl("Furnace") .. "]" ..
-		"item_image[3,0.5;1,1;default:cell]" ..
-		"list[context;src;3,0.5;1,1;]" ..
-		"item_image[3,2.5;1,1;default:cell]" ..
-		"list[context;fuel;3,2.5;1,1;]" ..
-		"image[3,1.5;1,1;default_furnace_fire_bg.png]" ..
-		"image[4,1.5;1,1;default_arrow_bg.png^[transformR270]" ..
-		"item_image[4.925,1.425;1.2,1.2;default:cell]" ..
-		"list[context;dst;5,1.5;1,1;]" ..
-		"list[context;split;8,3.14;1,1;]" ..
-		"listring[context;dst]" ..
-		"listring[current_player;main]"
+	return "size[8,8.5]"..
+		"list[context;src;2.75,0.5;1,1;]"..
+		"list[context;fuel;2.75,2.5;1,1;]"..
+		"image[2.75,1.5;1,1;default_furnace_fire_bg.png]"..
+		"image[3.75,1.5;1,1;gui_furnace_arrow_bg.png^[transformR270]"..
+		"list[context;dst;4.75,0.96;2,2;]"..
+		"list[current_player;main;0,4.25;8,1;]"..
+		"list[current_player;main;0,5.5;8,3;8]"..
+		"listring[context;dst]"..
+		"listring[current_player;main]"..
+		"listring[context;src]"..
+		"listring[current_player;main]"..
+		"listring[context;fuel]"..
+		"listring[current_player;main]"..
+		default.get_hotbar_bg(0, 4.25)
 end
 
 --
@@ -43,20 +50,12 @@ end
 --
 
 local function can_dig(pos, player)
-	if minetest.is_protected(pos, player:get_player_name()) then
-		return false
-	end
-	local meta = minetest.get_meta(pos)
+	local meta = minetest.get_meta(pos);
 	local inv = meta:get_inventory()
-	for _, name in pairs({"fuel", "dst", "src"}) do
-		local stack = inv:get_stack(name, 1)
-		minetest.item_drop(stack, nil, pos)
-		inv:set_stack(name, 1, nil)
-	end
-	return true
+	return inv:is_empty("fuel") and inv:is_empty("dst") and inv:is_empty("src")
 end
 
-local function allow_metadata_inventory_put(pos, listname, _, stack, player)
+local function allow_metadata_inventory_put(pos, listname, index, stack, player)
 	if minetest.is_protected(pos, player:get_player_name()) then
 		return 0
 	end
@@ -65,36 +64,27 @@ local function allow_metadata_inventory_put(pos, listname, _, stack, player)
 	if listname == "fuel" then
 		if minetest.get_craft_result({method="fuel", width=1, items={stack}}).time ~= 0 then
 			if inv:is_empty("src") then
-				meta:set_string("infotext", Sl("Furnace is empty"))
+				meta:set_string("infotext", S("Furnace is empty"))
 			end
 			return stack:get_count()
 		else
 			return 0
 		end
 	elseif listname == "src" then
-		if minetest.get_craft_result({method="cooking", width=1, items={stack}}).time ~= 0 then
-			return stack:get_count()
-		else
-			return 0
-		end
+		return stack:get_count()
 	elseif listname == "dst" then
 		return 0
-	elseif listname == "split" then
-		return stack:get_count() / 2
 	end
 end
 
-local function allow_metadata_inventory_move(pos, from_list, from_index, to_list, to_index, _, player)
-	if to_list == "split" then
-		return 1
-	end
+local function allow_metadata_inventory_move(pos, from_list, from_index, to_list, to_index, count, player)
 	local meta = minetest.get_meta(pos)
 	local inv = meta:get_inventory()
 	local stack = inv:get_stack(from_list, from_index)
 	return allow_metadata_inventory_put(pos, to_list, to_index, stack, player)
 end
 
-local function allow_metadata_inventory_take(pos, _, _, stack, player)
+local function allow_metadata_inventory_take(pos, listname, index, stack, player)
 	if minetest.is_protected(pos, player:get_player_name()) then
 		return 0
 	end
@@ -122,6 +112,9 @@ local function furnace_node_timer(pos, elapsed)
 	local inv = meta:get_inventory()
 	local srclist, fuellist
 	local dst_full = false
+
+	local timer_elapsed = meta:get_int("timer_elapsed") or 0
+	meta:set_int("timer_elapsed", timer_elapsed + 1)
 
 	local cookable, cooked
 	local fuel
@@ -164,6 +157,9 @@ local function furnace_node_timer(pos, elapsed)
 					else
 						dst_full = true
 					end
+					-- Play cooling sound
+					minetest.sound_play("default_cool_lava",
+						{pos = pos, max_hear_distance = 16, gain = 0.1}, true)
 				else
 					-- Item could not be cooked: probably missing fuel
 					update = true
@@ -181,8 +177,15 @@ local function furnace_node_timer(pos, elapsed)
 					fuel_totaltime = 0
 					src_time = 0
 				else
-					-- Take fuel from fuel list
-					inv:set_stack("fuel", 1, afterfuel.items[1])
+					-- prevent blocking of fuel inventory (for automatization mods)
+					local is_fuel = minetest.get_craft_result({method = "fuel", width = 1, items = {afterfuel.items[1]:to_string()}})
+					if is_fuel.time == 0 then
+						table.insert(fuel.replacements, afterfuel.items[1])
+						inv:set_stack("fuel", 1, "")
+					else
+						-- Take fuel from fuel list
+						inv:set_stack("fuel", 1, afterfuel.items[1])
+					end
 					-- Put replacements in dst list or drop them on the furnace.
 					local replacements = fuel.replacements
 					if replacements[1] then
@@ -212,7 +215,7 @@ local function furnace_node_timer(pos, elapsed)
 	end
 	if srclist and srclist[1]:is_empty() then
 		src_time = 0
-		end
+	end
 
 	--
 	-- Update formspec, infotext and node
@@ -223,56 +226,64 @@ local function furnace_node_timer(pos, elapsed)
 	if cookable then
 		item_percent = math.floor(src_time / cooked.time * 100)
 		if dst_full then
-			item_state = "100% " .. Sl("output full")
+			item_state = S("100% (output full)")
 		else
-			item_state = item_percent .. "%"
+			item_state = S("@1%", item_percent)
 		end
 	else
 		if srclist and not srclist[1]:is_empty() then
-			item_state = Sl("Not cookable")
+			item_state = S("Not cookable")
 		else
-			item_state = Sl("Empty")
+			item_state = S("Empty")
 		end
 	end
 
-	local fuel_state = Sl("Empty")
+	local fuel_state = S("Empty")
 	local active = false
 	local result = false
 
 	if fuel_totaltime ~= 0 then
 		active = true
 		local fuel_percent = 100 - math.floor(fuel_time / fuel_totaltime * 100)
-		fuel_state = fuel_percent .. "%"
+		fuel_state = S("@1%", fuel_percent)
 		formspec = default.get_furnace_active_formspec(fuel_percent, item_percent)
 		swap_node(pos, "default:furnace_active")
 		-- make sure timer restarts automatically
 		result = true
+
+		-- Play sound every 5 seconds while the furnace is active
+		if timer_elapsed == 0 or (timer_elapsed+1) % 5 == 0 then
+			minetest.sound_play("default_furnace_active",
+				{pos = pos, max_hear_distance = 16, gain = 0.5}, true)
+		end
 	else
 		if fuellist and not fuellist[1]:is_empty() then
-			fuel_state = "0%"
+			fuel_state = S("@1%", 0)
 		end
 		formspec = default.get_furnace_inactive_formspec()
 		swap_node(pos, "default:furnace")
 		-- stop timer on the inactive furnace
 		minetest.get_node_timer(pos):stop()
+		meta:set_int("timer_elapsed", 0)
 	end
+
 
 	local infotext
 	if active then
-		infotext = Sl("Furnace active")
+		infotext = S("Furnace active")
 	else
-		infotext = Sl("Furnace inactive")
+		infotext = S("Furnace inactive")
 	end
-	infotext = infotext .. "\n" .. Sl("Item: @1; Fuel: @2", item_state, fuel_state)
+	infotext = infotext .. "\n" .. S("(Item: @1; Fuel: @2)", item_state, fuel_state)
 
-		--
-		-- Set meta values
-		--
-		meta:set_float("fuel_totaltime", fuel_totaltime)
-		meta:set_float("fuel_time", fuel_time)
-		meta:set_float("src_time", src_time)
-		meta:set_string("formspec", formspec)
-		meta:set_string("infotext", infotext)
+	--
+	-- Set meta values
+	--
+	meta:set_float("fuel_totaltime", fuel_totaltime)
+	meta:set_float("fuel_time", fuel_time)
+	meta:set_float("src_time", src_time)
+	meta:set_string("formspec", formspec)
+	meta:set_string("infotext", infotext)
 
 	return result
 end
@@ -282,14 +293,15 @@ end
 --
 
 minetest.register_node("default:furnace", {
-	description = "Furnace",
+	description = S("Furnace"),
 	tiles = {
-		"default_furnace_top.png",  "default_furnace_top.png",
+		"default_furnace_top.png", "default_furnace_bottom.png",
 		"default_furnace_side.png", "default_furnace_side.png",
 		"default_furnace_side.png", "default_furnace_front.png"
 	},
 	paramtype2 = "facedir",
-	groups = {cracky = 2},
+	groups = {cracky=2},
+	legacy_facedir_simple = true,
 	is_ground_content = false,
 	sounds = default.node_sound_stone_defaults(),
 
@@ -300,10 +312,9 @@ minetest.register_node("default:furnace", {
 	on_construct = function(pos)
 		local meta = minetest.get_meta(pos)
 		local inv = meta:get_inventory()
-		inv:set_size("src", 1)
-		inv:set_size("fuel", 1)
-		inv:set_size("dst", 1)
-		inv:set_size("split", 1)
+		inv:set_size('src', 1)
+		inv:set_size('fuel', 1)
+		inv:set_size('dst', 4)
 		furnace_node_timer(pos, 0)
 	end,
 
@@ -330,19 +341,31 @@ minetest.register_node("default:furnace", {
 
 	allow_metadata_inventory_put = allow_metadata_inventory_put,
 	allow_metadata_inventory_move = allow_metadata_inventory_move,
-	allow_metadata_inventory_take = allow_metadata_inventory_take
+	allow_metadata_inventory_take = allow_metadata_inventory_take,
 })
 
 minetest.register_node("default:furnace_active", {
+	description = S("Furnace"),
 	tiles = {
-		"default_furnace_top.png",  "default_furnace_top.png",
+		"default_furnace_top.png", "default_furnace_bottom.png",
 		"default_furnace_side.png", "default_furnace_side.png",
-		"default_furnace_side.png", "default_furnace_front_active.png"
+		"default_furnace_side.png",
+		{
+			image = "default_furnace_front_active.png",
+			backface_culling = false,
+			animation = {
+				type = "vertical_frames",
+				aspect_w = 16,
+				aspect_h = 16,
+				length = 1.5
+			},
+		}
 	},
 	paramtype2 = "facedir",
-	light_source = minetest.LIGHT_MAX - 5,
+	light_source = 8,
 	drop = "default:furnace",
-	groups = {cracky = 2, not_in_creative_inventory = 1},
+	groups = {cracky=2, not_in_creative_inventory=1},
+	legacy_facedir_simple = true,
 	is_ground_content = false,
 	sounds = default.node_sound_stone_defaults(),
 	on_timer = furnace_node_timer,
@@ -351,7 +374,7 @@ minetest.register_node("default:furnace_active", {
 
 	allow_metadata_inventory_put = allow_metadata_inventory_put,
 	allow_metadata_inventory_move = allow_metadata_inventory_move,
-	allow_metadata_inventory_take = allow_metadata_inventory_take
+	allow_metadata_inventory_take = allow_metadata_inventory_take,
 })
 
 minetest.register_craft({
@@ -359,6 +382,6 @@ minetest.register_craft({
 	recipe = {
 		{"group:stone", "group:stone", "group:stone"},
 		{"group:stone", "", "group:stone"},
-		{"group:stone", "group:stone", "group:stone"}
+		{"group:stone", "group:stone", "group:stone"},
 	}
 })

@@ -38,9 +38,9 @@ end
 function default.node_sound_sand_defaults(table)
 	table = table or {}
 	table.footstep = table.footstep or
-			{name = "default_sand_footstep", gain = 0.12}
+			{name = "default_sand_footstep", gain = 0.05}
 	table.dug = table.dug or
-			{name = "default_sand_footstep", gain = 0.24}
+			{name = "default_sand_footstep", gain = 0.15}
 	table.place = table.place or
 			{name = "default_place_node", gain = 1.0}
 	default.node_sound_defaults(table)
@@ -50,9 +50,11 @@ end
 function default.node_sound_gravel_defaults(table)
 	table = table or {}
 	table.footstep = table.footstep or
-			{name = "default_gravel_footstep", gain = 0.4}
+			{name = "default_gravel_footstep", gain = 0.1}
+	table.dig = table.dig or
+			{name = "default_gravel_dig", gain = 0.35}
 	table.dug = table.dug or
-			{name = "default_gravel_footstep", gain = 1.0}
+			{name = "default_gravel_dug", gain = 1.0}
 	table.place = table.place or
 			{name = "default_place_node", gain = 1.0}
 	default.node_sound_defaults(table)
@@ -93,6 +95,18 @@ function default.node_sound_glass_defaults(table)
 	return table
 end
 
+function default.node_sound_ice_defaults(table)
+	table = table or {}
+	table.footstep = table.footstep or
+			{name = "default_ice_footstep", gain = 0.3}
+	table.dig = table.dig or
+			{name = "default_ice_dig", gain = 0.5}
+	table.dug = table.dug or
+			{name = "default_ice_dug", gain = 0.5}
+	default.node_sound_defaults(table)
+	return table
+end
+
 function default.node_sound_metal_defaults(table)
 	table = table or {}
 	table.footstep = table.footstep or
@@ -129,18 +143,6 @@ function default.node_sound_snow_defaults(table)
 	return table
 end
 
-function default.node_sound_wool_defaults(table)
-	table = table or {}
-	table.footstep = table.footstep or
-			{name = "default_wool_footstep", gain = 0.4}
-	table.dig = table.dig or
-			{name = "default_wool_footstep", gain = 0.6}
-	table.dug = table.dug or
-			{name = "default_wool_footstep", gain = 0.6}
-	table.place = table.place or
-			{name = "default_wool_footstep", gain = 1.0}
-	return table
-end
 
 --
 -- Lavacooling
@@ -153,7 +155,7 @@ default.cool_lava = function(pos, node)
 		minetest.set_node(pos, {name = "default:stone"})
 	end
 	minetest.sound_play("default_cool_lava",
-		{pos = pos, max_hear_distance = 16, gain = 0.25})
+		{pos = pos, max_hear_distance = 16, gain = 0.25}, true)
 end
 
 if minetest.settings:get_bool("enable_lavacooling") ~= false then
@@ -161,7 +163,7 @@ if minetest.settings:get_bool("enable_lavacooling") ~= false then
 		label = "Lava cooling",
 		nodenames = {"default:lava_source", "default:lava_flowing"},
 		neighbors = {"group:cools_lava", "group:water"},
-		interval = 3,
+		interval = 2,
 		chance = 2,
 		catch_up = false,
 		action = function(...)
@@ -189,7 +191,7 @@ end
 
 
 --
--- Sugarcane and cactus growing
+-- Papyrus and cactus growing
 --
 
 -- Wrapping the functions in ABM action is necessary to make overriding them possible
@@ -219,12 +221,15 @@ function default.grow_cactus(pos, node)
 	return true
 end
 
-function default.grow_sugarcane(pos, node)
+function default.grow_papyrus(pos, node)
 	pos.y = pos.y - 1
 	local name = minetest.get_node(pos).name
 	if name ~= "default:dirt" and
 			name ~= "default:dirt_with_grass" and
-			name ~= "default:dirt_with_dry_grass" then
+			name ~= "default:dirt_with_dry_grass" and
+			name ~= "default:dirt_with_rainforest_litter" and
+			name ~= "default:dry_dirt" and
+			name ~= "default:dry_dirt_with_dry_grass" then
 		return
 	end
 	if not minetest.find_node_near(pos, 3, {"group:water"}) then
@@ -232,7 +237,7 @@ function default.grow_sugarcane(pos, node)
 	end
 	pos.y = pos.y + 1
 	local height = 0
-	while node.name == "default:sugarcane" and height < 4 do
+	while node.name == "default:papyrus" and height < 4 do
 		height = height + 1
 		pos.y = pos.y + 1
 		node = minetest.get_node(pos)
@@ -243,7 +248,7 @@ function default.grow_sugarcane(pos, node)
 	if minetest.get_node_light(pos) < 13 then
 		return
 	end
-	minetest.set_node(pos, {name = "default:sugarcane"})
+	minetest.set_node(pos, {name = "default:papyrus"})
 	return true
 end
 
@@ -251,44 +256,31 @@ minetest.register_abm({
 	label = "Grow cactus",
 	nodenames = {"default:cactus"},
 	neighbors = {"group:sand"},
-	interval = 15,
-	chance = 75,
+	interval = 12,
+	chance = 83,
 	action = function(...)
 		default.grow_cactus(...)
 	end
 })
 
-if not minetest.settings:get_bool("creative_mode") then
-	local objects = minetest.get_objects_inside_radius
-	minetest.register_abm({
-		label = "Cactus damage",
-		nodenames = {"default:cactus"},
-		interval = 1,
-		chance = 1,
-		catch_up = false,
-		action = function(pos)
-			local players = objects(pos, 1)
-			for _, player in pairs(players) do
-				if player:is_player() then
-					player:set_hp(player:get_hp() - 2)
-				end
-			end
-		end
-	})
-end
-
 minetest.register_abm({
-	label = "Grow sugarcane",
-	nodenames = {"default:sugarcane"},
+	label = "Grow papyrus",
+	nodenames = {"default:papyrus"},
+	-- Grows on the dirt and surface dirt nodes of the biomes papyrus appears in,
+	-- including the old savanna nodes.
+	-- 'default:dirt_with_grass' is here only because it was allowed before.
 	neighbors = {
 		"default:dirt",
 		"default:dirt_with_grass",
-		"default:dirt_with_dry_grass"
+		"default:dirt_with_dry_grass",
+		"default:dirt_with_rainforest_litter",
+		"default:dry_dirt",
+		"default:dry_dirt_with_dry_grass",
 	},
-	interval = 15,
-	chance = 70,
+	interval = 14,
+	chance = 71,
 	action = function(...)
-		default.grow_sugarcane(...)
+		default.grow_papyrus(...)
 	end
 })
 
@@ -306,62 +298,58 @@ function default.dig_up(pos, node, digger)
 	end
 end
 
---
--- Dig downwards
---
-
-function default.dig_down(pos, node, digger)
-	if digger == nil then return end
-	local np = {x = pos.x, y = pos.y - 1, z = pos.z}
-	local nn = minetest.get_node(np)
-	if nn.name == node.name then
-		minetest.node_dig(np, nn, digger)
-	end
-end
-
 
 --
 -- Fence registration helper
 --
+local fence_collision_extra = minetest.settings:get_bool("enable_fence_tall") and 3/8 or 0
 
 function default.register_fence(name, def)
 	minetest.register_craft({
 		output = name .. " 4",
 		recipe = {
-			{def.material, "default:stick", def.material},
-			{def.material, "default:stick", def.material}
+			{ def.material, 'group:stick', def.material },
+			{ def.material, 'group:stick', def.material },
 		}
 	})
 
+	local fence_texture = "default_fence_overlay.png^" .. def.texture ..
+			"^default_fence_overlay.png^[makealpha:255,126,126"
 	-- Allow almost everything to be overridden
 	local default_fields = {
 		paramtype = "light",
 		drawtype = "nodebox",
 		node_box = {
 			type = "connected",
-			fixed		  =  {-1/8,  -1/2,  -1/8,   1/8,  1/2,  1/8},
-			connect_front = {{-1/16,  2/8, -1/2,   1/16, 7/16, -1/8},
-							 {-1/16, -1/8, -1/2,   1/16, 1/16, -1/8}},
-			connect_left  = {{-1/2,   2/8, -1/16, -1/8,  7/16,  1/16},
-							 {-1/2,  -1/8, -1/16, -1/8,  1/16,  1/16}},
-			connect_back  = {{-1/16,  2/8,  1/8,   1/16, 7/16,  1/2},
-							 {-1/16, -1/8,  1/8,   1/16, 1/16,  1/2}},
-			connect_right = {{ 1/8,   2/8, -1/16,  1/2,  7/16,  1/16},
-							 { 1/8,  -1/8, -1/16,  1/2,  1/16,  1/16}}
+			fixed = {-1/8, -1/2, -1/8, 1/8, 1/2, 1/8},
+			-- connect_top =
+			-- connect_bottom =
+			connect_front = {{-1/16,  3/16, -1/2,   1/16,  5/16, -1/8 },
+				         {-1/16, -5/16, -1/2,   1/16, -3/16, -1/8 }},
+			connect_left =  {{-1/2,   3/16, -1/16, -1/8,   5/16,  1/16},
+				         {-1/2,  -5/16, -1/16, -1/8,  -3/16,  1/16}},
+			connect_back =  {{-1/16,  3/16,  1/8,   1/16,  5/16,  1/2 },
+				         {-1/16, -5/16,  1/8,   1/16, -3/16,  1/2 }},
+			connect_right = {{ 1/8,   3/16, -1/16,  1/2,   5/16,  1/16},
+				         { 1/8,  -5/16, -1/16,  1/2,  -3/16,  1/16}}
 		},
 		collision_box = {
 			type = "connected",
-			fixed		  = {-1/8, -1/2, -1/8,  1/8, 7/8,  1/8},
-			connect_front = {-1/8, -1/2, -1/2,  1/8, 7/8, -1/8},
-			connect_left  = {-1/2, -1/2, -1/8, -1/8, 7/8,  1/8},
-			connect_back  = {-1/8, -1/2,  1/8,  1/8, 7/8,  1/2},
-			connect_right = { 1/8, -1/2, -1/8,  1/2, 7/8,  1/8}
+			fixed = {-1/8, -1/2, -1/8, 1/8, 1/2 + fence_collision_extra, 1/8},
+			-- connect_top =
+			-- connect_bottom =
+			connect_front = {-1/8, -1/2, -1/2,  1/8, 1/2 + fence_collision_extra, -1/8},
+			connect_left =  {-1/2, -1/2, -1/8, -1/8, 1/2 + fence_collision_extra,  1/8},
+			connect_back =  {-1/8, -1/2,  1/8,  1/8, 1/2 + fence_collision_extra,  1/2},
+			connect_right = { 1/8, -1/2, -1/8,  1/2, 1/2 + fence_collision_extra,  1/8}
 		},
 		connects_to = {"group:fence", "group:wood", "group:tree", "group:wall"},
+		inventory_image = fence_texture,
+		wield_image = fence_texture,
 		tiles = {def.texture},
 		sunlight_propagates = true,
 		is_ground_content = false,
-		groups = {}
+		groups = {},
 	}
 	for k, v in pairs(default_fields) do
 		if def[k] == nil then
@@ -380,46 +368,57 @@ end
 
 
 --
--- Ladder registration helper
+-- Fence rail registration helper
 --
 
-function default.register_ladder(name, def)
+function default.register_fence_rail(name, def)
 	minetest.register_craft({
-		output = name .. " 2",
+		output = name .. " 16",
 		recipe = {
-			{def.material, "", def.material},
-			{def.material, def.material, def.material},
-			{def.material, "", def.material}
+			{ def.material, def.material },
+			{ "", ""},
+			{ def.material, def.material },
 		}
 	})
 
+	local fence_rail_texture = "default_fence_rail_overlay.png^" .. def.texture ..
+			"^default_fence_rail_overlay.png^[makealpha:255,126,126"
 	-- Allow almost everything to be overridden
 	local default_fields = {
 		paramtype = "light",
 		drawtype = "nodebox",
-		paramtype2 = "wallmounted",
 		node_box = {
-			type = "fixed",
-			fixed = {
-				{-0.375, -0.5, -0.5,  -0.25,  -0.375, 0.5},		-- Strut Left
-				{ 0.25,  -0.5, -0.5,   0.375, -0.375, 0.5},		-- Strut Right
-				{-0.438, -0.5,  0.312, 0.438, -0.35,  0.435},	-- Rung 1
-				{-0.438, -0.5,  0.06,  0.438, -0.35,  0.185},	-- Rung 2
-				{-0.438, -0.5, -0.185, 0.438, -0.35, -0.06},	-- Rung 3
-				{-0.438, -0.5, -0.435, 0.438, -0.35, -0.31}		-- Rung 4
-			}
+			type = "connected",
+			fixed = {{-1/16,  3/16, -1/16, 1/16,  5/16, 1/16},
+				 {-1/16, -3/16, -1/16, 1/16, -5/16, 1/16}},
+			-- connect_top =
+			-- connect_bottom =
+			connect_front = {{-1/16,  3/16, -1/2,   1/16,  5/16, -1/16},
+				         {-1/16, -5/16, -1/2,   1/16, -3/16, -1/16}},
+			connect_left =  {{-1/2,   3/16, -1/16, -1/16,  5/16,  1/16},
+				         {-1/2,  -5/16, -1/16, -1/16, -3/16,  1/16}},
+			connect_back =  {{-1/16,  3/16,  1/16,  1/16,  5/16,  1/2 },
+				         {-1/16, -5/16,  1/16,  1/16, -3/16,  1/2 }},
+			connect_right = {{ 1/16,  3/16, -1/16,  1/2,   5/16,  1/16},
+		                         { 1/16, -5/16, -1/16,  1/2,  -3/16,  1/16}}
 		},
-		selection_box = {
-			type = "wallmounted",
-			wall_top    = {-0.438,  0.35, -0.5,    0.438,  0.5,  0.5},
-			wall_bottom = {-0.438, -0.5,  -0.5,    0.438, -0.35, 0.5},
-			wall_side   = {-0.5,   -0.5,  -0.438, -0.35,   0.5,  0.438}
+		collision_box = {
+			type = "connected",
+			fixed = {-1/8, -1/2, -1/8, 1/8, 1/2 + fence_collision_extra, 1/8},
+			-- connect_top =
+			-- connect_bottom =
+			connect_front = {-1/8, -1/2, -1/2,  1/8, 1/2 + fence_collision_extra, -1/8},
+			connect_left =  {-1/2, -1/2, -1/8, -1/8, 1/2 + fence_collision_extra,  1/8},
+			connect_back =  {-1/8, -1/2,  1/8,  1/8, 1/2 + fence_collision_extra,  1/2},
+			connect_right = { 1/8, -1/2, -1/8,  1/2, 1/2 + fence_collision_extra,  1/8}
 		},
+		connects_to = {"group:fence", "group:wall"},
+		inventory_image = fence_rail_texture,
+		wield_image = fence_rail_texture,
+		tiles = {def.texture},
 		sunlight_propagates = true,
-		walkable = false,
-		climbable = true,
 		is_ground_content = false,
-		groups = {}
+		groups = {},
 	}
 	for k, v in pairs(default_fields) do
 		if def[k] == nil then
@@ -428,13 +427,60 @@ function default.register_ladder(name, def)
 	end
 
 	-- Always add to the fence group, even if no group provided
-	def.groups.ladder = 1
+	def.groups.fence = 1
 
+	def.texture = nil
 	def.material = nil
 
 	minetest.register_node(name, def)
 end
 
+--
+-- Mese post registration helper
+--
+
+function default.register_mesepost(name, def)
+	minetest.register_craft({
+		output = name .. " 4",
+		recipe = {
+			{'', 'default:glass', ''},
+			{'default:mese_crystal', 'default:mese_crystal', 'default:mese_crystal'},
+			{'', def.material, ''},
+		}
+	})
+
+	local post_texture = def.texture .. "^default_mese_post_light_side.png^[makealpha:0,0,0"
+	local post_texture_dark = def.texture .. "^default_mese_post_light_side_dark.png^[makealpha:0,0,0"
+	-- Allow almost everything to be overridden
+	local default_fields = {
+		wield_image = post_texture,
+		drawtype = "nodebox",
+		node_box = {
+			type = "fixed",
+			fixed = {
+				{-2 / 16, -8 / 16, -2 / 16, 2 / 16, 8 / 16, 2 / 16},
+			},
+		},
+		paramtype = "light",
+		tiles = {def.texture, def.texture, post_texture_dark, post_texture_dark, post_texture, post_texture},
+		use_texture_alpha = "opaque",
+		light_source = default.LIGHT_MAX,
+		sunlight_propagates = true,
+		is_ground_content = false,
+		groups = {choppy = 2, oddly_breakable_by_hand = 2, flammable = 2},
+		sounds = default.node_sound_wood_defaults(),
+	}
+	for k, v in pairs(default_fields) do
+		if def[k] == nil then
+			def[k] = v
+		end
+	end
+
+	def.texture = nil
+	def.material = nil
+
+	minetest.register_node(name, def)
+end
 
 --
 -- Leafdecay
@@ -442,7 +488,7 @@ end
 
 -- Prevent decay of placed leaves
 
-default.after_place_leaves = function(pos, placer)
+default.after_place_leaves = function(pos, placer, itemstack, pointed_thing)
 	if placer and placer:is_player() then
 		local node = minetest.get_node(pos)
 		node.param2 = 1
@@ -451,16 +497,19 @@ default.after_place_leaves = function(pos, placer)
 end
 
 -- Leafdecay
-local function leafdecay_after_destruct(pos, _, def)
+local function leafdecay_after_destruct(pos, oldnode, def)
 	for _, v in pairs(minetest.find_nodes_in_area(vector.subtract(pos, def.radius),
 			vector.add(pos, def.radius), def.leaves)) do
 		local node = minetest.get_node(v)
 		local timer = minetest.get_node_timer(v)
 		if node.param2 ~= 1 and not timer:is_started() then
-			timer:start(math.random(40, 160) / 10)
+			timer:start(math.random(20, 120) / 10)
 		end
 	end
 end
+
+local movement_gravity = tonumber(
+	minetest.settings:get("movement_gravity")) or 9.81
 
 local function leafdecay_on_timer(pos, def)
 	if minetest.find_node_near(pos, def.radius, def.trunks) then
@@ -481,13 +530,28 @@ local function leafdecay_on_timer(pos, def)
 			minetest.add_item({
 				x = pos.x - 0.5 + math.random(),
 				y = pos.y - 0.5 + math.random(),
-				z = pos.z - 0.5 + math.random()
+				z = pos.z - 0.5 + math.random(),
 			}, item)
 		end
 	end
 
 	minetest.remove_node(pos)
 	minetest.check_for_falling(pos)
+
+	-- spawn a few particles for the removed node
+	minetest.add_particlespawner({
+		amount = 8,
+		time = 0.001,
+		minpos = vector.subtract(pos, {x=0.5, y=0.5, z=0.5}),
+		maxpos = vector.add(pos, {x=0.5, y=0.5, z=0.5}),
+		minvel = vector.new(-0.5, -1, -0.5),
+		maxvel = vector.new(0.5, 0, 0.5),
+		minacc = vector.new(0, -movement_gravity, 0),
+		maxacc = vector.new(0, -movement_gravity, 0),
+		minsize = 0,
+		maxsize = 0,
+		node = node,
+	})
 end
 
 function default.register_leafdecay(def)
@@ -496,41 +560,38 @@ function default.register_leafdecay(def)
 	assert(def.radius)
 	for _, v in pairs(def.trunks) do
 		minetest.override_item(v, {
-			after_destruct = function(pos)
-				leafdecay_after_destruct(pos, _, def)
-			end
+			after_destruct = function(pos, oldnode)
+				leafdecay_after_destruct(pos, oldnode, def)
+			end,
 		})
 	end
 	for _, v in pairs(def.leaves) do
 		minetest.override_item(v, {
 			on_timer = function(pos)
 				leafdecay_on_timer(pos, def)
-			end
+			end,
 		})
 	end
 end
 
 
 --
--- Convert dirt to something that fits the environment
+-- Convert default:dirt to something that fits the environment
 --
 
 minetest.register_abm({
 	label = "Grass spread",
-	nodenames = {
-		"default:dirt",
-		"default:dirt_with_snow"
-	},
+	nodenames = {"default:dirt"},
 	neighbors = {
 		"air",
 		"group:grass",
 		"group:dry_grass",
-		"default:snow"
+		"default:snow",
 	},
-	interval = 10,
-	chance = 15,
+	interval = 6,
+	chance = 50,
 	catch_up = false,
-	action = function(pos)
+	action = function(pos, node)
 		-- Check for darkness: night, shadow or under a light-blocking node
 		-- Returns if ignore above
 		local above = {x = pos.x, y = pos.y + 1, z = pos.z}
@@ -566,18 +627,22 @@ minetest.register_abm({
 
 minetest.register_abm({
 	label = "Grass covered",
-	nodenames = {"group:spreading_dirt_type"},
-	interval = 10,
-	chance = 40,
+	nodenames = {"group:spreading_dirt_type", "default:dry_dirt_with_dry_grass"},
+	interval = 8,
+	chance = 50,
 	catch_up = false,
-	action = function(pos)
+	action = function(pos, node)
 		local above = {x = pos.x, y = pos.y + 1, z = pos.z}
 		local name = minetest.get_node(above).name
 		local nodedef = minetest.registered_nodes[name]
 		if name ~= "ignore" and nodedef and not ((nodedef.sunlight_propagates or
 				nodedef.paramtype == "light") and
 				nodedef.liquidtype == "none") then
-			minetest.set_node(pos, {name = "default:dirt"})
+			if node.name == "default:dry_dirt_with_dry_grass" then
+				minetest.set_node(pos, {name = "default:dry_dirt"})
+			else
+				minetest.set_node(pos, {name = "default:dirt"})
+			end
 		end
 	end
 })
@@ -589,21 +654,20 @@ minetest.register_abm({
 
 local moss_correspondences = {
 	["default:cobble"] = "default:mossycobble",
-	["stairs:slab_default_cobble"] = "stairs:slab_default_mossycobble",
-	["stairs:stair_default_cobble"] = "stairs:stair_default_mossycobble",
-	["stairs:innerstair_default_cobble"] = "stairs:innerstair_default_mossycobble",
-	["stairs:outerstair_default_cobble"] = "stairs:outerstair_default_mossycobble",
-	["walls:cobble"] = "walls:mossycobble"
+	["stairs:slab_cobble"] = "stairs:slab_mossycobble",
+	["stairs:stair_cobble"] = "stairs:stair_mossycobble",
+	["stairs:stair_inner_cobble"] = "stairs:stair_inner_mossycobble",
+	["stairs:stair_outer_cobble"] = "stairs:stair_outer_mossycobble",
+	["walls:cobble"] = "walls:mossycobble",
 }
 minetest.register_abm({
 	label = "Moss growth",
-	nodenames = {"default:cobble", "stairs:slab_default_cobble", "stairs:stair_default_cobble",
-		"stairs:innerstair_default_cobble", "stairs:outerstair_default_cobble",
-		"walls:cobble"
-	},
+	nodenames = {"default:cobble", "stairs:slab_cobble", "stairs:stair_cobble",
+		"stairs:stair_inner_cobble", "stairs:stair_outer_cobble",
+		"walls:cobble"},
 	neighbors = {"group:water"},
-	interval = 15,
-	chance = 100,
+	interval = 16,
+	chance = 200,
 	catch_up = false,
 	action = function(pos, node)
 		node.name = moss_correspondences[node.name]
@@ -624,7 +688,7 @@ function default.register_craft_metadata_copy(ingredient, result)
 		recipe = {ingredient, result}
 	})
 
-	minetest.register_on_craft(function(itemstack, _, old_craft_grid, craft_inv)
+	minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
 		if itemstack:get_name() ~= result then
 			return
 		end
@@ -648,6 +712,11 @@ function default.register_craft_metadata_copy(ingredient, result)
 end
 
 
+--
+-- NOTICE: This method is not an official part of the API yet.
+-- This method may change in future.
+--
+
 function default.can_interact_with_node(player, pos)
 	if player and player:is_player() then
 		if minetest.check_player_privs(player, "protection_bypass") then
@@ -663,131 +732,24 @@ function default.can_interact_with_node(player, pos)
 	if not owner or owner == "" or owner == player:get_player_name() then
 		return true
 	end
+
+	-- Is player wielding the right key?
+	local item = player:get_wielded_item()
+	if minetest.get_item_group(item:get_name(), "key") == 1 then
+		local key_meta = item:get_meta()
+
+		if key_meta:get_string("secret") == "" then
+			local key_oldmeta = item:get_metadata()
+			if key_oldmeta == "" or not minetest.parse_json(key_oldmeta) then
+				return false
+			end
+
+			key_meta:set_string("secret", minetest.parse_json(key_oldmeta).secret)
+			item:set_metadata("")
+		end
+
+		return meta:get_string("key_lock_secret") == key_meta:get_string("secret")
+	end
+
 	return false
 end
-
---
--- Snowballs
---
-
--- Shoot snowball
-local function snowball_impact(thrower, pos, dir, hit_object)
-	if hit_object then
-		local punch_damage = {
-			full_punch_interval = 1.0,
-			damage_groups = {fleshy = 1}
-		}
-		hit_object:punch(thrower, 1.0, punch_damage, dir)
-	end
-	local node_pos
-	local node = minetest.get_node(pos)
-	if node.name == "air" then
-		local pos_under = vector.subtract(pos, {x = 0, y = 1, z = 0})
-		node = minetest.get_node(pos_under)
-		if node.name then
-			local def = minetest.registered_items[node.name] or {}
-			if def.buildable_to then
-				node_pos = pos_under
-			elseif def.walkable then
-				node_pos = pos
-			end
-		elseif node.name then
-			local def = minetest.registered_items[node.name]
-			if def and def.buildable_to then
-				node_pos = pos
-			end
-		end
-		if node_pos then
-			if not minetest.is_protected(node_pos, thrower and thrower:get_player_name()) then
-				minetest.add_node(pos, {name = "default:snow"})
-				minetest.spawn_falling_node(pos)
-			end
-		end
-	end
-end
-
-function default.snow_shoot_snowball(itemstack, thrower)
-	if not thrower or not thrower:is_player() then
-		return
-	end
-	local playerpos = thrower:get_pos()
-	if not minetest.is_valid_pos(playerpos) then
-		return
-	end
-	local obj = minetest.item_throw("default:snowball", thrower, 19, -3,
-		snowball_impact)
-	if obj then
-		obj:set_properties({
-			visual = "sprite",
-			visual_size = {x = 1, y = 1},
-			textures = {"default_snowball.png"}
-		})
-		minetest.sound_play("throwing_sound", {
-			pos = playerpos,
-			gain = 0.7,
-			max_hear_distance = 10
-		})
-		if not (creative and creative.is_enabled_for and
-				creative.is_enabled_for(thrower)) or
-				not minetest.is_singleplayer() then
-			itemstack:take_item()
-		end
-	end
-	return itemstack
-end
-
---
--- Liquid particles
---
-
-local add_particlespawner = minetest.add_particlespawner
-local get_node = minetest.get_node
-local registered_nodes = minetest.registered_nodes
-
-minetest.register_abm({
-	label = "Liquid particles",
-	nodenames = {"group:liquid"},
-	interval = 15,
-	chance = 3,
-	catch_up = false,
-	action = function(pos, node)
-		local nname = node.name
-		if get_node({x = pos.x, y = pos.y - 2, z = pos.z}).name == "air" then
-			local tiles = registered_nodes[nname].tiles
-			local texture = tiles[1]
-			if texture.name ~= nil then
-				texture = texture.name
-			end
-
-			add_particlespawner({
-				amount = 5,
-				time = 15,
-				minpos = {x = pos.x - 0.5, y = pos.y - 1, z = pos.z - 0.5},
-				maxpos = {x = pos.x + 0.5, y = pos.y - 1, z = pos.z + 0.5},
-				minvel = {x = 0, y = -1, z = 0},
-				maxvel = {x = 0, y = -1, z = 0},
-				minexptime = 2,
-				maxexptime = 4,
-				vertical = true,
-				texture = texture .. "^[resize:16x16^[mask:default_liquid_drop.png"
-			})
-		end
-
-		if (nname == "default:lava_source" or nname == "default:lava_flowing")
-		and get_node({x = pos.x, y = pos.y + 1, z = pos.z}).name == "air" then
-			add_particlespawner({
-				amount = 5,
-				time = 15,
-				minpos = {x = pos.x - 0.5, y = pos.y, z = pos.z - 0.5},
-				maxpos = {x = pos.x + 0.5, y = pos.y, z = pos.z + 0.5},
-				minvel = {x = 0, y = 1, z = 0},
-				maxvel = {x = 0, y = 1, z = 0},
-				minexptime = 2,
-				maxexptime = 2,
-				vertical = true,
-				texture = "default_lava.png",
-				glow = 3
-			})
-		end
-	end
-})

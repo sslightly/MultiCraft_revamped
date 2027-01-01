@@ -1,48 +1,82 @@
--- MultiCraft Game mod: default
+-- Minetest 0.4 mod: default
 -- See README.txt for licensing and other information.
 
--- The API documentation in here was moved into doc/lua_api.txt
+-- The API documentation in here was moved into game_api.txt
+
+-- Load support for MT game translation.
+local S = minetest.get_translator("default")
 
 -- Definitions made by this mod that other mods can use too
-default = {
-	colors = {
-		grey = minetest.get_color_escape_sequence("#9d9d9d"),
-		green = minetest.get_color_escape_sequence("#1eff00"),
-		gold = minetest.get_color_escape_sequence("#ffdf00"),
-		white = minetest.get_color_escape_sequence("#ffffff"),
-		emerald = minetest.get_color_escape_sequence("#00e87e"),
-		ruby = minetest.get_color_escape_sequence("#d80a1b")
-	}
-}
+default = {}
 
-minetest.register_craftitem("default:cell", {
-	inventory_image = "formspec_cell.png",
-	groups = {craftguide_cell = 1}
-})
+default.LIGHT_MAX = 14
+default.get_translator = S
 
-default.gui_bg = "bgcolor[#08080880;true]"
-default.listcolors = "listcolors[#9990;#FFF7;#FFF0;#160816;#D4D2FF]"
-default.gui = "size[9,8.75]" ..
-	default.gui_bg ..
-	default.listcolors ..
-	"background[0,0;0,0;formspec_background_color.png;true]" ..
-	"background[0,0;0,0;formspec_backround.png;true]" ..
-	"background[0,0;0,0;formspec_inventory.png;true]" ..
-	"image_button_exit[8.4,-0.1;0.75,0.75;close.png;exit;;true;false;close_pressed.png]" ..
-	"list[current_player;main;0.01,4.51;9,3;9]" ..
-	"list[current_player;main;0.01,7.75;9,1;]"
+-- Check for engine features required by MTG
+-- This provides clear error behaviour when MTG is newer than the installed engine
+-- and avoids obscure, hard to debug runtime errors.
+-- This section should be updated before release and older checks can be dropped
+-- when newer ones are introduced.
+if not minetest.is_creative_enabled or not minetest.has_feature({
+		direct_velocity_on_players = true,
+		use_texture_alpha_string_modes = true,
+	}) then
+	error("\nThis version of Minetest Game is incompatible with your engine version "..
+		"(which is too old). You should download a version of Minetest Game that "..
+		"matches the installed engine version.\n")
+end
+
+-- GUI related stuff
+minetest.register_on_joinplayer(function(player)
+	-- Set formspec prepend
+	local formspec = [[
+			bgcolor[#080808BB;true]
+			listcolors[#00000069;#5A5A5A;#141318;#30434C;#FFF] ]]
+	local name = player:get_player_name()
+	local info = minetest.get_player_information(name)
+	if info.formspec_version > 1 then
+		formspec = formspec .. "background9[5,5;1,1;gui_formbg.png;true;10]"
+	else
+		formspec = formspec .. "background[5,5;1,1;gui_formbg.png;true]"
+	end
+	player:set_formspec_prepend(formspec)
+
+	-- Set hotbar textures
+	player:hud_set_hotbar_image("gui_hotbar.png")
+	player:hud_set_hotbar_selected_image("gui_hotbar_selected.png")
+end)
+
+function default.get_hotbar_bg(x,y)
+	local out = ""
+	for i=0,7,1 do
+		out = out .."image["..x+i..","..y..";1,1;gui_hb_bg.png]"
+	end
+	return out
+end
+
+default.gui_survival_form = "size[8,8.5]"..
+			"list[current_player;main;0,4.25;8,1;]"..
+			"list[current_player;main;0,5.5;8,3;8]"..
+			"list[current_player;craft;1.75,0.5;3,3;]"..
+			"list[current_player;craftpreview;5.75,1.5;1,1;]"..
+			"image[4.75,1.5;1,1;gui_furnace_arrow_bg.png^[transformR270]"..
+			"listring[current_player;main]"..
+			"listring[current_player;craft]"..
+			default.get_hotbar_bg(0,4.25)
 
 -- Load files
 local default_path = minetest.get_modpath("default")
 
-dofile(default_path .. "/functions.lua")
-dofile(default_path .. "/trees.lua")
-dofile(default_path .. "/nodes.lua")
-dofile(default_path .. "/chests.lua")
-dofile(default_path .. "/furnace.lua")
-dofile(default_path .. "/torch.lua")
-dofile(default_path .. "/tools.lua")
-dofile(default_path .. "/craftitems.lua")
-dofile(default_path .. "/crafting.lua")
-dofile(default_path .. "/mapgen.lua")
-dofile(default_path .. "/aliases.lua")
+dofile(default_path.."/functions.lua")
+dofile(default_path.."/trees.lua")
+dofile(default_path.."/nodes.lua")
+dofile(default_path.."/chests.lua")
+dofile(default_path.."/furnace.lua")
+dofile(default_path.."/torch.lua")
+dofile(default_path.."/tools.lua")
+dofile(default_path.."/item_entity.lua")
+dofile(default_path.."/craftitems.lua")
+dofile(default_path.."/crafting.lua")
+dofile(default_path.."/mapgen.lua")
+dofile(default_path.."/aliases.lua")
+dofile(default_path.."/legacy.lua")

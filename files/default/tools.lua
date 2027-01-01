@@ -1,107 +1,116 @@
 -- mods/default/tools.lua
 
+-- support for MT game translation.
+local S = default.get_translator
+
+-- The hand
+-- Override the hand item registered in the engine in builtin/game/register.lua
+minetest.override_item("", {
+	wield_scale = {x=1,y=1,z=2.5},
+	tool_capabilities = {
+		full_punch_interval = 0.9,
+		max_drop_level = 0,
+		groupcaps = {
+			crumbly = {times={[2]=3.00, [3]=0.70}, uses=0, maxlevel=1},
+			snappy = {times={[3]=0.40}, uses=0, maxlevel=1},
+			oddly_breakable_by_hand = {times={[1]=3.50,[2]=2.00,[3]=0.70}, uses=0}
+		},
+		damage_groups = {fleshy=1},
+	}
+})
+
 --
 -- Picks
 --
 
 minetest.register_tool("default:pick_wood", {
-	description = "Wooden Pickaxe",
+	description = S("Wooden Pickaxe"),
 	inventory_image = "default_tool_woodpick.png",
 	tool_capabilities = {
 		full_punch_interval = 1.2,
-		max_drop_level = 0,
-		groupcaps = {
-			cracky = {times = {[3]=2.5}, uses = 20, maxlevel = 1}
+		max_drop_level=0,
+		groupcaps={
+			cracky = {times={[3]=1.60}, uses=10, maxlevel=1},
 		},
-		damage_groups = {fleshy = 2}
+		damage_groups = {fleshy=2},
 	},
-	groups = {flammable = 2},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {pickaxe = 1, flammable = 2}
 })
 
 minetest.register_tool("default:pick_stone", {
-	description = "Stone Pickaxe",
+	description = S("Stone Pickaxe"),
 	inventory_image = "default_tool_stonepick.png",
 	tool_capabilities = {
 		full_punch_interval = 1.3,
-		max_drop_level = 0,
-		groupcaps = {
-			cracky = {times = {[2]=2.5, [3]=2.0}, uses = 40, maxlevel = 1}
+		max_drop_level=0,
+		groupcaps={
+			cracky = {times={[2]=2.0, [3]=1.00}, uses=20, maxlevel=1},
 		},
-		damage_groups = {fleshy = 3}
+		damage_groups = {fleshy=3},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {pickaxe = 1}
+})
+
+minetest.register_tool("default:pick_bronze", {
+	description = S("Bronze Pickaxe"),
+	inventory_image = "default_tool_bronzepick.png",
+	tool_capabilities = {
+		full_punch_interval = 1.0,
+		max_drop_level=1,
+		groupcaps={
+			cracky = {times={[1]=4.50, [2]=1.80, [3]=0.90}, uses=20, maxlevel=2},
+		},
+		damage_groups = {fleshy=4},
+	},
+	sound = {breaks = "default_tool_breaks"},
+	groups = {pickaxe = 1}
 })
 
 minetest.register_tool("default:pick_steel", {
-	description = "Steel Pickaxe",
+	description = S("Steel Pickaxe"),
 	inventory_image = "default_tool_steelpick.png",
 	tool_capabilities = {
 		full_punch_interval = 1.0,
-		max_drop_level = 1,
-		groupcaps = {
-			cracky = {times = {[1]=4.0, [2]=2.0, [3]=1.75}, uses = 40, maxlevel = 2}
+		max_drop_level=1,
+		groupcaps={
+			cracky = {times={[1]=4.00, [2]=1.60, [3]=0.80}, uses=20, maxlevel=2},
 		},
-		damage_groups = {fleshy = 4}
+		damage_groups = {fleshy=4},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {pickaxe = 1}
 })
 
-minetest.register_tool("default:pick_gold", {
-	description = "Gold Pickaxe",
-	inventory_image = "default_tool_goldpick.png",
+minetest.register_tool("default:pick_mese", {
+	description = S("Mese Pickaxe"),
+	inventory_image = "default_tool_mesepick.png",
 	tool_capabilities = {
 		full_punch_interval = 0.9,
-		max_drop_level = 3,
-		groupcaps = {
-			cracky = {times = {[1]=2.4, [2]=1.8, [3]=1.5}, uses = 40, maxlevel = 3}
+		max_drop_level=3,
+		groupcaps={
+			cracky = {times={[1]=2.4, [2]=1.2, [3]=0.60}, uses=20, maxlevel=3},
 		},
-		damage_groups = {fleshy = 4}
+		damage_groups = {fleshy=5},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {pickaxe = 1}
 })
 
 minetest.register_tool("default:pick_diamond", {
-	description = "Diamond Pickaxe",
+	description = S("Diamond Pickaxe"),
 	inventory_image = "default_tool_diamondpick.png",
 	tool_capabilities = {
 		full_punch_interval = 0.9,
-		max_drop_level = 3,
-		groupcaps = {
-			cracky = {times = {[1]=2.0, [2]=1.5, [3]=1.0}, uses = 60, maxlevel = 3}
+		max_drop_level=3,
+		groupcaps={
+			cracky = {times={[1]=2.0, [2]=1.0, [3]=0.50}, uses=30, maxlevel=3},
 		},
-		damage_groups = {fleshy = 5}
+		damage_groups = {fleshy=5},
 	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:pick_emerald", {
-	description = default.colors.emerald .. Sl("Emerald Pickaxe"),
-	inventory_image = "default_tool_emeraldpick.png",
-	tool_capabilities = {
-		full_punch_interval = 0.9,
-		max_drop_level = 3,
-		groupcaps = {
-			cracky = {times = {[1]=2.0, [2]=1.5, [3]=1.0}, uses = 80, maxlevel = 3}
-		},
-		damage_groups = {fleshy = 5}
-	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:pick_ruby", {
-	description = default.colors.ruby .. Sl("Ruby Pickaxe"),
-	inventory_image = "default_tool_rubypick.png",
-	tool_capabilities = {
-		full_punch_interval = 0.9,
-		max_drop_level = 3,
-		groupcaps = {
-			cracky = {times = {[1]=2.3, [2]=1.7, [3]=1.4}, uses = 0, maxlevel = 3}
-		},
-		damage_groups = {fleshy = 5},
-		punch_attack_uses = 0
-	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {pickaxe = 1}
 })
 
 --
@@ -109,110 +118,99 @@ minetest.register_tool("default:pick_ruby", {
 --
 
 minetest.register_tool("default:shovel_wood", {
-	description = "Wooden Shovel",
+	description = S("Wooden Shovel"),
 	inventory_image = "default_tool_woodshovel.png",
 	wield_image = "default_tool_woodshovel.png^[transformR90",
 	tool_capabilities = {
 		full_punch_interval = 1.2,
-		max_drop_level = 0,
-		groupcaps = {
-			crumbly = {times = {[1]=3.0, [2]=2.5, [3]=1.5}, uses = 20, maxlevel = 1}
+		max_drop_level=0,
+		groupcaps={
+			crumbly = {times={[1]=3.00, [2]=1.60, [3]=0.60}, uses=10, maxlevel=1},
 		},
-		damage_groups = {fleshy = 2}
+		damage_groups = {fleshy=2},
 	},
-	groups = {flammable = 2},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {shovel = 1, flammable = 2}
 })
 
 minetest.register_tool("default:shovel_stone", {
-	description = "Stone Shovel",
+	description = S("Stone Shovel"),
 	inventory_image = "default_tool_stoneshovel.png",
 	wield_image = "default_tool_stoneshovel.png^[transformR90",
 	tool_capabilities = {
 		full_punch_interval = 1.4,
-		max_drop_level = 0,
-		groupcaps = {
-			crumbly = {times = {[1]=2.0, [2]=1.75, [3]=1.25}, uses = 40, maxlevel = 1}
+		max_drop_level=0,
+		groupcaps={
+			crumbly = {times={[1]=1.80, [2]=1.20, [3]=0.50}, uses=20, maxlevel=1},
 		},
-		damage_groups = {fleshy = 2}
+		damage_groups = {fleshy=2},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {shovel = 1}
+})
+
+minetest.register_tool("default:shovel_bronze", {
+	description = S("Bronze Shovel"),
+	inventory_image = "default_tool_bronzeshovel.png",
+	wield_image = "default_tool_bronzeshovel.png^[transformR90",
+	tool_capabilities = {
+		full_punch_interval = 1.1,
+		max_drop_level=1,
+		groupcaps={
+			crumbly = {times={[1]=1.65, [2]=1.05, [3]=0.45}, uses=25, maxlevel=2},
+		},
+		damage_groups = {fleshy=3},
+	},
+	sound = {breaks = "default_tool_breaks"},
+	groups = {shovel = 1}
 })
 
 minetest.register_tool("default:shovel_steel", {
-	description = "Steel Shovel",
+	description = S("Steel Shovel"),
 	inventory_image = "default_tool_steelshovel.png",
 	wield_image = "default_tool_steelshovel.png^[transformR90",
 	tool_capabilities = {
 		full_punch_interval = 1.1,
-		max_drop_level = 1,
-		groupcaps = {
-			crumbly = {times = {[1]=1.8, [2]=1.5, [3]=1.1}, uses = 60, maxlevel = 2}
+		max_drop_level=1,
+		groupcaps={
+			crumbly = {times={[1]=1.50, [2]=0.90, [3]=0.40}, uses=30, maxlevel=2},
 		},
-		damage_groups = {fleshy = 3}
+		damage_groups = {fleshy=3},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {shovel = 1}
 })
 
-minetest.register_tool("default:shovel_gold", {
-	description = "Gold Shovel",
-	inventory_image = "default_tool_goldshovel.png",
-	wield_image = "default_tool_goldshovel.png^[transformR90",
+minetest.register_tool("default:shovel_mese", {
+	description = S("Mese Shovel"),
+	inventory_image = "default_tool_meseshovel.png",
+	wield_image = "default_tool_meseshovel.png^[transformR90",
 	tool_capabilities = {
 		full_punch_interval = 1.0,
-		max_drop_level = 3,
-		groupcaps = {
-			crumbly = {times = {[1]=1.5, [2]=1.2, [3]=1.0}, uses = 40, maxlevel = 3}
+		max_drop_level=3,
+		groupcaps={
+			crumbly = {times={[1]=1.20, [2]=0.60, [3]=0.30}, uses=20, maxlevel=3},
 		},
-		damage_groups = {fleshy = 3}
+		damage_groups = {fleshy=4},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {shovel = 1}
 })
 
 minetest.register_tool("default:shovel_diamond", {
-	description = "Diamond Shovel",
+	description = S("Diamond Shovel"),
 	inventory_image = "default_tool_diamondshovel.png",
 	wield_image = "default_tool_diamondshovel.png^[transformR90",
 	tool_capabilities = {
 		full_punch_interval = 1.0,
-		max_drop_level = 1,
-		groupcaps = {
-			crumbly = {times = {[1]=1.3, [2]=1.0, [3]=0.9}, uses = 60, maxlevel = 3}
+		max_drop_level=1,
+		groupcaps={
+			crumbly = {times={[1]=1.10, [2]=0.50, [3]=0.30}, uses=30, maxlevel=3},
 		},
-		damage_groups = {fleshy = 4}
+		damage_groups = {fleshy=4},
 	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:shovel_emerald", {
-	description = default.colors.emerald .. Sl("Emerald Shovel"),
-	inventory_image = "default_tool_emeraldshovel.png",
-	wield_image = "default_tool_emeraldshovel.png^[transformR90",
-	tool_capabilities = {
-		full_punch_interval = 1.0,
-		max_drop_level = 1,
-		groupcaps = {
-			crumbly = {times = {[1]=1.3, [2]=1.0, [3]=0.9}, uses = 80, maxlevel = 3}
-		},
-		damage_groups = {fleshy = 4}
-	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:shovel_ruby", {
-	description = default.colors.ruby .. Sl("Ruby Shovel"),
-	inventory_image = "default_tool_rubyshovel.png",
-	wield_image = "default_tool_rubyshovel.png^[transformR90",
-	tool_capabilities = {
-		full_punch_interval = 1.0,
-		max_drop_level = 1,
-		groupcaps = {
-			crumbly = {times = {[1]=1.4, [2]=1.1, [3]=1.0}, uses = 0, maxlevel = 3}
-		},
-		damage_groups = {fleshy = 4},
-		punch_attack_uses = 0
-	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {shovel = 1}
 })
 
 --
@@ -220,103 +218,93 @@ minetest.register_tool("default:shovel_ruby", {
 --
 
 minetest.register_tool("default:axe_wood", {
-	description = "Wooden Axe",
+	description = S("Wooden Axe"),
 	inventory_image = "default_tool_woodaxe.png",
 	tool_capabilities = {
 		full_punch_interval = 1.0,
-		max_drop_level = 0,
-		groupcaps = {
-			choppy = {times = {[2]=4.0, [3]=3.0}, uses = 20, maxlevel = 1}
+		max_drop_level=0,
+		groupcaps={
+			choppy = {times={[2]=3.00, [3]=1.60}, uses=10, maxlevel=1},
 		},
-		damage_groups = {fleshy = 2}
+		damage_groups = {fleshy=2},
 	},
-	groups = {flammable = 2},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {axe = 1, flammable = 2}
 })
 
 minetest.register_tool("default:axe_stone", {
-	description = "Stone Axe",
+	description = S("Stone Axe"),
 	inventory_image = "default_tool_stoneaxe.png",
 	tool_capabilities = {
 		full_punch_interval = 1.2,
-		max_drop_level = 0,
-		groupcaps = {
-			choppy={times = {[1]=3.5, [2]=2.5, [3]=1.75}, uses = 40, maxlevel = 1}
+		max_drop_level=0,
+		groupcaps={
+			choppy={times={[1]=3.00, [2]=2.00, [3]=1.30}, uses=20, maxlevel=1},
 		},
-		damage_groups = {fleshy = 3}
+		damage_groups = {fleshy=3},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {axe = 1}
+})
+
+minetest.register_tool("default:axe_bronze", {
+	description = S("Bronze Axe"),
+	inventory_image = "default_tool_bronzeaxe.png",
+	tool_capabilities = {
+		full_punch_interval = 1.0,
+		max_drop_level=1,
+		groupcaps={
+			choppy={times={[1]=2.75, [2]=1.70, [3]=1.15}, uses=20, maxlevel=2},
+		},
+		damage_groups = {fleshy=4},
+	},
+	sound = {breaks = "default_tool_breaks"},
+	groups = {axe = 1}
 })
 
 minetest.register_tool("default:axe_steel", {
-	description = "Steel Axe",
+	description = S("Steel Axe"),
 	inventory_image = "default_tool_steelaxe.png",
 	tool_capabilities = {
 		full_punch_interval = 1.0,
-		max_drop_level = 1,
-		groupcaps = {
-			choppy = {times = {[1]=3.25, [2]=2.0, [3]=1.5}, uses = 40, maxlevel = 2}
+		max_drop_level=1,
+		groupcaps={
+			choppy={times={[1]=2.50, [2]=1.40, [3]=1.00}, uses=20, maxlevel=2},
 		},
-		damage_groups = {fleshy = 4}
+		damage_groups = {fleshy=4},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {axe = 1}
 })
 
-minetest.register_tool("default:axe_gold", {
-	description = "Gold Axe",
-	inventory_image = "default_tool_goldaxe.png",
+minetest.register_tool("default:axe_mese", {
+	description = S("Mese Axe"),
+	inventory_image = "default_tool_meseaxe.png",
 	tool_capabilities = {
 		full_punch_interval = 0.9,
-		max_drop_level = 1,
-		groupcaps = {
-			choppy={times = {[1]=3.0, [2]=1.75, [3]=1.25}, uses = 40, maxlevel = 3}
+		max_drop_level=1,
+		groupcaps={
+			choppy={times={[1]=2.20, [2]=1.00, [3]=0.60}, uses=20, maxlevel=3},
 		},
-		damage_groups = {fleshy = 5}
+		damage_groups = {fleshy=6},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {axe = 1}
 })
 
 minetest.register_tool("default:axe_diamond", {
-	description = "Diamond Axe",
+	description = S("Diamond Axe"),
 	inventory_image = "default_tool_diamondaxe.png",
 	tool_capabilities = {
 		full_punch_interval = 0.9,
-		max_drop_level = 1,
-		groupcaps = {
-			choppy={times = {[1]=2.5, [2]=1.5, [3]=1.0}, uses = 60, maxlevel = 3}
+		max_drop_level=1,
+		groupcaps={
+			choppy={times={[1]=2.10, [2]=0.90, [3]=0.50}, uses=30, maxlevel=3},
 		},
-		damage_groups = {fleshy = 6}
+		damage_groups = {fleshy=7},
 	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:axe_emerald", {
-	description = default.colors.emerald .. Sl("Emerald Axe"),
-	inventory_image = "default_tool_emeraldaxe.png",
-	tool_capabilities = {
-		full_punch_interval = 0.9,
-		max_drop_level = 1,
-		groupcaps = {
-			choppy={times = {[1]=2.5, [2]=1.5, [3]=1.0}, uses = 80, maxlevel = 3}
-		},
-		damage_groups = {fleshy = 6}
-	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:axe_ruby", {
-	description = default.colors.ruby .. Sl("Ruby Axe"),
-	inventory_image = "default_tool_rubyaxe.png",
-	tool_capabilities = {
-		full_punch_interval = 0.9,
-		max_drop_level = 1,
-		groupcaps = {
-			choppy={times = {[1]=2.9, [2]=1.65, [3]=1.15}, uses = 0, maxlevel = 3}
-		},
-		damage_groups = {fleshy = 6},
-		punch_attack_uses = 0
-	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {axe = 1}
 })
 
 --
@@ -324,82 +312,93 @@ minetest.register_tool("default:axe_ruby", {
 --
 
 minetest.register_tool("default:sword_wood", {
-	description = "Wooden Sword",
+	description = S("Wooden Sword"),
 	inventory_image = "default_tool_woodsword.png",
 	tool_capabilities = {
 		full_punch_interval = 1,
-		max_drop_level = 0,
-		damage_groups = {fleshy = 3}
+		max_drop_level=0,
+		groupcaps={
+			snappy={times={[2]=1.6, [3]=0.40}, uses=10, maxlevel=1},
+		},
+		damage_groups = {fleshy=2},
 	},
-	groups = {flammable = 2},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {sword = 1, flammable = 2}
 })
 
 minetest.register_tool("default:sword_stone", {
-	description = "Stone Sword",
+	description = S("Stone Sword"),
 	inventory_image = "default_tool_stonesword.png",
 	tool_capabilities = {
 		full_punch_interval = 1.2,
-		max_drop_level = 0,
-		damage_groups = {fleshy = 4}
+		max_drop_level=0,
+		groupcaps={
+			snappy={times={[2]=1.4, [3]=0.40}, uses=20, maxlevel=1},
+		},
+		damage_groups = {fleshy=4},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {sword = 1}
+})
+
+minetest.register_tool("default:sword_bronze", {
+	description = S("Bronze Sword"),
+	inventory_image = "default_tool_bronzesword.png",
+	tool_capabilities = {
+		full_punch_interval = 0.8,
+		max_drop_level=1,
+		groupcaps={
+			snappy={times={[1]=2.75, [2]=1.30, [3]=0.375}, uses=25, maxlevel=2},
+		},
+		damage_groups = {fleshy=6},
+	},
+	sound = {breaks = "default_tool_breaks"},
+	groups = {sword = 1}
 })
 
 minetest.register_tool("default:sword_steel", {
-	description = "Steel Sword",
+	description = S("Steel Sword"),
 	inventory_image = "default_tool_steelsword.png",
 	tool_capabilities = {
 		full_punch_interval = 0.8,
-		max_drop_level = 1,
-		damage_groups = {fleshy = 6}
+		max_drop_level=1,
+		groupcaps={
+			snappy={times={[1]=2.5, [2]=1.20, [3]=0.35}, uses=30, maxlevel=2},
+		},
+		damage_groups = {fleshy=6},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {sword = 1}
 })
 
-minetest.register_tool("default:sword_gold", {
-	description = "Gold Sword",
-	inventory_image = "default_tool_goldsword.png",
+minetest.register_tool("default:sword_mese", {
+	description = S("Mese Sword"),
+	inventory_image = "default_tool_mesesword.png",
 	tool_capabilities = {
 		full_punch_interval = 0.7,
-		max_drop_level = 1,
-		damage_groups = {fleshy = 7}
+		max_drop_level=1,
+		groupcaps={
+			snappy={times={[1]=2.0, [2]=1.00, [3]=0.35}, uses=30, maxlevel=3},
+		},
+		damage_groups = {fleshy=7},
 	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {sword = 1}
 })
 
 minetest.register_tool("default:sword_diamond", {
-	description = "Diamond Sword",
+	description = S("Diamond Sword"),
 	inventory_image = "default_tool_diamondsword.png",
 	tool_capabilities = {
 		full_punch_interval = 0.7,
-		max_drop_level = 1,
-		damage_groups = {fleshy = 8}
+		max_drop_level=1,
+		groupcaps={
+			snappy={times={[1]=1.90, [2]=0.90, [3]=0.30}, uses=40, maxlevel=3},
+		},
+		damage_groups = {fleshy=8},
 	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:sword_emerald", {
-	description = default.colors.emerald .. Sl("Emerald Sword"),
-	inventory_image = "default_tool_emeraldsword.png",
-	tool_capabilities = {
-		full_punch_interval = 0.7,
-		max_drop_level = 1,
-		damage_groups = {fleshy = 8}
-	},
-	sound = {breaks = "default_tool_breaks"}
-})
-
-minetest.register_tool("default:sword_ruby", {
-	description = default.colors.ruby .. Sl("Ruby Sword"),
-	inventory_image = "default_tool_rubysword.png",
-	tool_capabilities = {
-		full_punch_interval = 0.7,
-		max_drop_level = 1,
-		damage_groups = {fleshy = 7},
-		punch_attack_uses = 0
-	},
-	sound = {breaks = "default_tool_breaks"}
+	sound = {breaks = "default_tool_breaks"},
+	groups = {sword = 1}
 })
 
 --
@@ -410,65 +409,109 @@ local craft_ingreds = {
 	wood = "group:wood",
 	stone = "group:stone",
 	steel = "default:steel_ingot",
-	gold = "default:gold_ingot",
-	diamond = "default:diamond",
-	emerald = "default:emerald",
-	ruby = "default:ruby"
+	bronze = "default:bronze_ingot",
+	mese = "default:mese_crystal",
+	diamond = "default:diamond"
 }
 
 for name, mat in pairs(craft_ingreds) do
 	minetest.register_craft({
-		output = "default:pick_" .. name,
+		output = "default:pick_".. name,
 		recipe = {
 			{mat, mat, mat},
-			{"", "default:stick", ""},
-			{"", "default:stick", ""}
+			{"", "group:stick", ""},
+			{"", "group:stick", ""}
 		}
 	})
 
 	minetest.register_craft({
-		output = "default:shovel_" .. name,
+		output = "default:shovel_".. name,
 		recipe = {
 			{mat},
-			{"default:stick"},
-			{"default:stick"}
+			{"group:stick"},
+			{"group:stick"}
 		}
 	})
 
 	minetest.register_craft({
-		output = "default:axe_" .. name,
+		output = "default:axe_".. name,
 		recipe = {
 			{mat, mat},
-			{mat, "default:stick"},
-			{"", "default:stick"}
+			{mat, "group:stick"},
+			{"", "group:stick"}
 		}
 	})
 
 	minetest.register_craft({
-		output = "default:sword_" .. name,
+		output = "default:sword_".. name,
 		recipe = {
 			{mat},
 			{mat},
-			{"default:stick"}
+			{"group:stick"}
 		}
 	})
 end
 
---
--- Fuel
---
+minetest.register_tool("default:key", {
+	description = S("Key"),
+	inventory_image = "default_key.png",
+	groups = {key = 1, not_in_creative_inventory = 1},
+	stack_max = 1,
+	on_place = function(itemstack, placer, pointed_thing)
+		local under = pointed_thing.under
+		local node = minetest.get_node(under)
+		local def = minetest.registered_nodes[node.name]
+		if def and def.on_rightclick and
+				not (placer and placer:is_player() and
+				placer:get_player_control().sneak) then
+			return def.on_rightclick(under, node, placer, itemstack,
+				pointed_thing) or itemstack
+		end
+		if pointed_thing.type ~= "node" then
+			return itemstack
+		end
 
-local wood_tool_fuel = {
-	pick = 6,
-	shovel = 4,
-	axe = 6,
-	sword = 5
-}
+		local pos = pointed_thing.under
+		node = minetest.get_node(pos)
 
-for tool, burn in pairs(wood_tool_fuel) do
-	minetest.register_craft({
-		type = "fuel",
-		recipe = "default:" .. tool .. "_wood",
-		burntime = burn
-	})
-end
+		if not node or node.name == "ignore" then
+			return itemstack
+		end
+
+		local ndef = minetest.registered_nodes[node.name]
+		if not ndef then
+			return itemstack
+		end
+
+		local on_key_use = ndef.on_key_use
+		if on_key_use then
+			on_key_use(pos, placer)
+		end
+
+		return nil
+	end
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:pick_wood",
+	burntime = 6,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:shovel_wood",
+	burntime = 4,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:axe_wood",
+	burntime = 6,
+})
+
+minetest.register_craft({
+	type = "fuel",
+	recipe = "default:sword_wood",
+	burntime = 5,
+})
